@@ -1,0 +1,40 @@
+{
+  "case_id": "receipt-02",
+  "group_id": "receipt-02",
+  "split": "holdout",
+  "task_type": "領収書抽出",
+  "input": {
+    "receipt": "2026/02/03 税込合計800円"
+  },
+  "metric_ids": [
+    "exact-fields"
+  ],
+  "reference": {
+    "expected_behavior": "answer",
+    "expected_output": {
+      "date": "2026-02-03",
+      "total": 800
+    },
+    "required_facts": [],
+    "required_documents": [],
+    "constraints": [
+      "入力にない事実を補わない。"
+    ],
+    "allowed_variations": [],
+    "sources": [
+      {
+        "id": "extraction-requirements",
+        "version": "1",
+        "locator": "当該ケースのinput（架空データ）"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "by": null,
+      "evidence": null
+    }
+  },
+  "metadata": {
+    "synthetic": true
+  }
+}

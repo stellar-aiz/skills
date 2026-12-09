@@ -1,0 +1,14 @@
+.claude
+# repo root のローカル調査置き場のみ無視（skills/knowledge/ は配布対象）
+/knowledge/
+# 開発参考用の退避置き場（スキル配布物ではない。例: スキルから外した検証スクリプト等）
+/dev-reference/
+# /tackle が Issue ごとに作る作業用 worktree（skill 本体が gitignore 済みを前提にしている）
+/.worktrees/
+# 保守スキルだけを追跡し、他のローカル設定・導入済みスキルは無視する。
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/development-contract-check/
+__pycache__/

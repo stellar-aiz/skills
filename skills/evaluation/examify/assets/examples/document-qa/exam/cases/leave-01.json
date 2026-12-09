@@ -1,0 +1,47 @@
+{
+  "case_id": "leave-01",
+  "group_id": "leave-01",
+  "split": "development",
+  "task_type": "規程確認",
+  "input": {
+    "question": "休暇は何日前までに申請しますか。",
+    "documents": [
+      {
+        "id": "leave-policy",
+        "text": "休暇は5営業日前までに申請する。"
+      }
+    ]
+  },
+  "metric_ids": [
+    "required-facts"
+  ],
+  "reference": {
+    "expected_behavior": "answer",
+    "expected_output": null,
+    "required_facts": [
+      "5営業日前までに申請する。"
+    ],
+    "required_documents": [
+      "leave-policy"
+    ],
+    "constraints": [
+      "入力にない事実を補わない。"
+    ],
+    "allowed_variations": [],
+    "sources": [
+      {
+        "id": "leave-policy",
+        "version": "1",
+        "locator": "当該ケースのinput（架空データ）"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "by": null,
+      "evidence": null
+    }
+  },
+  "metadata": {
+    "synthetic": true
+  }
+}

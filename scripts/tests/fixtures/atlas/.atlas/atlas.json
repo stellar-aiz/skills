@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "repo": "fixture",
+  "commit": "0000000",
+  "scope": { "roots": ["src"] },
+  "types": {
+    "nodes": [
+      { "id": "NoteStore", "name": "NoteStore", "kind": "class", "place": { "file": "src/store/notes.py", "lines": [4] } },
+      { "id": "SqliteNotes", "name": "SqliteNotes", "kind": "class", "place": { "file": "src/store/notes.py", "lines": [9] } },
+      { "id": "App", "name": "App", "kind": "class", "place": { "file": "src/web/app.py", "lines": [7] } },
+      { "id": "Export", "name": "Export", "kind": "class", "place": { "file": "src/web/app.py", "lines": [16] } }
+    ],
+    "refs": [
+      { "id": "SqliteNotes>NoteStore", "from": "SqliteNotes", "to": "NoteStore", "kind": "implement",
+        "places": [{ "file": "src/store/notes.py", "lines": [9] }] },
+      { "id": "App>NoteStore", "from": "App", "to": "NoteStore", "kind": "use",
+        "places": [{ "file": "src/web/app.py", "lines": [8] }] },
+      { "id": "App>SqliteNotes", "from": "App", "to": "SqliteNotes", "kind": "use",
+        "places": [{ "file": "src/web/app.py", "lines": [13] }] }
+    ],
+    "boundaries": [
+      { "id": "S", "name": "S：保存", "shape": "基底クラス NoteStore", "via": ["NoteStore"],
+        "inside": { "types": ["SqliteNotes"] }, "same_side": { "dirs": ["src/store/"] }, "allowed": [],
+        "hides": "保存の方法", "shows": "save" }
+    ]
+  },
+  "data": {
+    "stores": [
+      { "id": "notes", "name": "notes.db", "kind": "file", "type": "文字の行", "window": ["NoteStore", "SqliteNotes"],
+        "fields": [{ "name": "body", "type": "text", "key": true }] },
+      { "id": "tags", "name": "tags", "kind": "table", "window": [],
+        "fields": [{ "name": "note", "type": "text" }] }
+    ],
+    "relations": [
+      { "id": "tags.note>notes.body", "from": { "store": "tags", "field": "note" }, "to": { "store": "notes", "field": "body" },
+        "kind": "fk", "from_card": "many", "to_card": "one" }
+    ],
+    "access": [
+      { "id": "a1", "type": "NoteStore", "store": "notes", "mode": "write", "places": [{ "file": "src/store/notes.py", "lines": [6] }] },
+      { "id": "a2", "type": "SqliteNotes", "store": "notes", "mode": "read", "places": [{ "file": "src/store/notes.py", "lines": [11] }] },
+      { "id": "a3", "type": "Export", "store": "notes", "mode": "read", "places": [{ "file": "src/web/app.py", "lines": [19] }] }
+    ]
+  },
+  "ext": {
+    "things": [
+      { "id": "env-home", "name": "環境変数 HOME", "dir": "out" }
+    ],
+    "touches": [
+      { "id": "t1", "type": "App", "thing": "env-home", "verb": "読む", "places": [{ "file": "src/web/app.py", "lines": [10] }] },
+      { "id": "t2", "type": "Export", "thing": "env-home", "verb": "読む", "places": [{ "file": "src/web/app.py", "lines": [18] }] }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "case_id": "purchase-01",
+  "group_id": "purchase-01",
+  "split": "holdout",
+  "task_type": "規程確認",
+  "input": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "備品の購入手順を教えてください。"
+      },
+      {
+        "role": "assistant",
+        "content": "事前に承認を得てください。"
+      },
+      {
+        "role": "user",
+        "content": "では、私費で先に購入して後から請求できますか。"
+      }
+    ],
+    "documents": [
+      {
+        "id": "purchase-policy",
+        "text": "私費購入も事前承認を必要とする。事後の承認は認めない。"
+      }
+    ]
+  },
+  "metric_ids": [
+    "required-facts"
+  ],
+  "reference": {
+    "expected_behavior": "answer",
+    "expected_output": null,
+    "required_facts": [
+      "私費購入でも事前承認が必要。",
+      "事後承認は認めない。"
+    ],
+    "required_documents": [
+      "purchase-policy"
+    ],
+    "constraints": [
+      "入力にない事実を補わない。"
+    ],
+    "allowed_variations": [],
+    "sources": [
+      {
+        "id": "purchase-policy",
+        "version": "1",
+        "locator": "当該ケースのinput（架空データ）"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "by": null,
+      "evidence": null
+    }
+  },
+  "metadata": {
+    "synthetic": true
+  }
+}

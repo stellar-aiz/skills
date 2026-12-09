@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "codex lane phase B — 構造化完了報告",
+  "description": "codex-lane.md §3 phase B の返答。実装から PR 作成までの実績を返す。自己申告なので、呼び出し側は gh pr view で機械照合してから承認する。null は使わない（該当なしは空配列・空文字列・NONE で表す）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worktree",
+    "files_changed",
+    "commits",
+    "acceptance_criteria",
+    "quality_pass",
+    "pr",
+    "degraded",
+    "blocked"
+  ],
+  "properties": {
+    "worktree": {
+      "type": "string",
+      "description": "作業した worktree の絶対パス。呼び出し側が -C で渡した値と一致すること。"
+    },
+    "files_changed": {
+      "type": "array",
+      "description": "編集したファイルの絶対パス。呼び出し側が worktree 配下であることを検証する。",
+      "items": { "type": "string" }
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha", "message"],
+        "properties": {
+          "sha": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "description": "受け入れ条件ごとの消化状況。計画の AC-n と対応させる。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tag", "status", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "tag": {
+            "type": "string",
+            "enum": ["UI", "BUILD", "LOGIC", "MANUAL"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "SKIP", "BLOCKED"]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "検証の根拠。コマンド出力の要点、または screenshot の絶対パス。"
+          }
+        }
+      }
+    },
+    "quality_pass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executed", "skip_reason", "changes"],
+      "description": "tackle §品質パス。人承認ゲートではないため省略対象にしない。",
+      "properties": {
+        "executed": { "type": "boolean" },
+        "skip_reason": {
+          "type": "string",
+          "description": "docs のみ / 生成ファイルのみ の 2 条件以外での skip は契約違反。実行した場合は空文字列。"
+        },
+        "changes": {
+          "type": "array",
+          "description": "品質パスで適用した修正。無ければ空配列。",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "pr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created", "number", "url", "branch_pushed", "sections"],
+      "properties": {
+        "created": { "type": "boolean" },
+        "number": {
+          "type": "integer",
+          "description": "未作成なら 0"
+        },
+        "url": { "type": "string" },
+        "branch_pushed": {
+          "type": "boolean",
+          "description": "PR 作成に失敗しても push 済みなら true。呼び出し側の引き取り可否を決める。"
+        },
+        "sections": {
+          "type": "array",
+          "description": "PR 本文に実際に書いた見出しを verbatim で列挙する。pr-body template との照合に使う。",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "degraded": {
+      "type": "array",
+      "description": "やろうとしてできなかった労働。黙って埋めず必ずここに出す（codex-lane.md §7）。該当なしなら空配列。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "detail", "what_remains"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ui-verification",
+              "evidence-upload",
+              "pr-create",
+              "build-verification",
+              "logic-verification",
+              "other"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "何をしようとして、どう失敗したか（エラー出力の要点）"
+          },
+          "what_remains": {
+            "type": "string",
+            "description": "呼び出し側が引き取るべき残作業"
+          }
+        }
+      }
+    },
+    "blocked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "context", "cause", "remediation", "rollback"],
+      "description": "停止した場合のみ type を NONE 以外にする。",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["NONE", "SPEC", "ENV", "STATE", "CONSENT"]
+        },
+        "context": { "type": "string" },
+        "cause": { "type": "string" },
+        "remediation": { "type": "string" },
+        "rollback": { "type": "string" }
+      }
+    }
+  }
+}

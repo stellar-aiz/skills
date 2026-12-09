@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "spec_version": "1",
+  "dataset_version": "1",
+  "status": "draft",
+  "objective": {
+    "task": "領収書から発行日と税込合計をJSONで抽出する。",
+    "decision": "既存構成から変更してよいかを判断する。",
+    "owner": null
+  },
+  "review": {
+    "status": "pending",
+    "by": null,
+    "evidence": null
+  },
+  "metrics": [
+    {
+      "metric_id": "exact-fields",
+      "name": "抽出値の完全一致",
+      "purpose": "領収書の発行日と税込合計を正しく抽出できるか。",
+      "target": "answer",
+      "grader": "code",
+      "evidence": [
+        "input",
+        "output"
+      ],
+      "requires_reference": true,
+      "rubric": "JSONのdateとtotalをexpected_outputの対応値と完全一致で比較する。欠落・不一致はfail。",
+      "scale": "pass / fail。証拠不足はunknown、適用外はnot_applicableとして別記する。",
+      "pass_condition": "dateはYYYY-MM-DD、totalは円の整数として正解値と一致する。",
+      "critical": true,
+      "applicability": "metric_idsで選ばれたケースの回答を評価する。",
+      "unknown_policy": "必要証拠がなければunknown。合格に含めず判断を保留する。",
+      "not_applicable_policy": "事前に対象外と定めたケースのみ対象外とし、分母を別記する。",
+      "judge": null
+    }
+  ],
+  "release_policy": {
+    "rule": "例示用：最終確認用の重大ケースは全試行合格を求める。業務担当者の確定前は採用判断に使わない。",
+    "unknown_handling": "unknownが残れば判断を保留し、判定可能件数を別記する。",
+    "pending_handling": "未承認の仕様・正解は確定評価へ使わない。"
+  },
+  "metadata": {
+    "synthetic": true
+  }
+}

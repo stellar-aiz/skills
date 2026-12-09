@@ -1,0 +1,89 @@
+# template_profile.toml — テンプレートと「役割」の対応表
+# 01_template.pptx から deck_tools.py profile-init で生成した。色の役割はテンプレートのカスタム色の名前から推定したもので、
+# 会社のテンプレートに替えたら、色の意味を人が確かめる。
+# 値（色コード・座標・フォント）はここに書かない。テンプレートが持ち主で、ここは「どれを何に使うか」だけ。
+# テンプレートを替えたら deck_tools.py profile-check で検査する。
+
+[meta]
+template = "01_template.pptx"
+
+# 色の役割 → テンプレートの色の参照
+# 参照の書き方："accent1"〜"accent6"・"dk1"・"lt1"・"dk2"・"lt2"（テーマ枠）／"cust:名前"（カスタム色）／"#RRGGBB"（テンプレートに無い色）
+[colors]
+base    = "accent1"                      # 基本色：見出し・主要な図形・1番目の系列・行見出しの箱
+emph    = "accent2"                      # 強調色：明らかな強調（1枚1か所が目安）
+emph2   = "accent3"                      # 第2強調色：2番目の系列・第2の強調
+equal   = "accent4"                      # 同等色：並列の系列・淡い塗り
+bg_hi   = "cust:Pale (background)"       # 背景ハイライト：注目する行・ゾーンの淡い背景
+bg_soft = "lt2"                          # ごく淡い背景
+other   = "accent5"                      # その他色：「その他」・比較対象・過去
+rule    = "cust:Line"                    # 罫線色：表の罫線・区切り
+note    = "cust:Dark gray (notes)"       # 注記色：注記・単位・既定の線
+text    = "dk1"                          # 本文色
+neg     = "accent6"                      # ネガティブ色：減少・リスク・未達
+good    = "cust:Traffic green"           # 信号の「良い」（凡例付きの判定だけに使う）
+warn    = "cust:Traffic amber"           # 信号の「注意」（凡例付きの判定だけに使う）
+white   = "lt1"                          # 白
+sticky  = "cust:Sticky (review note)"    # レビュー用ステッカー（@agent など）。資料の中身には使わない
+answer  = "#D9ECFF"                      # エージェントからの質問ステッカー（@you）。資料の中身には使わない
+
+# 色の組み合わせ（役割名で書く）
+[sets]
+series = ["base", "emph2", "equal", "other", "emph"]   # 系列色の既定順
+heat   = ["base", "emph2", "bg_hi"]                     # ヒートマップ（高・中・低）
+signal = { good = "good", warn = "warn", bad = "neg" }   # 信号機（凡例付きの判定）
+mark   = { pos = "emph", neu = "white", neg = "neg" }   # 評価記号（ポジティブ／ニュートラル／ネガティブ）
+
+[lines]
+default = "note"   # slide_kit が引く線の既定色（テンプレートの既定の線の色とそろえる）
+
+# レイアウトの役割 → テンプレートのレイアウト名。無い役割は空にする（slide_kit とルールは「無い」として扱う）
+# このテンプレートのレイアウト：01_表紙 / 02_中扉 / 03_目次 / 04_エグゼクティブサマリー / 05_本文_標準 / 06_本文_チャート＋示唆 / 07_本文_2カラム / 08_本文_3カラム / 09_本文_メッセージのみ / 10_ゴースト（骨子） / 11_白紙
+[layouts]
+cover         = "01_表紙"                  # 表紙
+section       = "02_中扉"                  # 中扉
+toc           = "03_目次"                  # 目次
+summary       = "04_エグゼクティブサマリー"         # エグゼクティブサマリー
+chart_insight = "06_本文_チャート＋示唆"          # 本文：チャート＋示唆
+two_col       = "07_本文_2カラム"             # 本文：2カラム
+three_col     = "08_本文_3カラム"             # 本文：3カラム
+message_only  = "09_本文_メッセージのみ"          # 本文：メッセージのみ
+ghost         = "10_ゴースト（骨子）"            # ゴースト（骨子）
+blank         = "11_白紙"                  # 白紙
+body          = "05_本文_標準"               # 本文：標準（図表タイトル＋単位＋図表エリア）
+
+# プレースホルダの役割 → テンプレートの枠の名前（全レイアウト共通）
+# このテンプレートの枠：body / center_body / center_head / chart_title / content / date / footnote / implication_body / implication_head / lead / left_body / left_head / memo / message / pattern / right_body / right_head / section_no / source / subtitle / title / tracker / unit
+[placeholders]
+tracker          = "tracker"            # トラッカー（章｜節）
+message          = "message"            # メッセージ（スライドタイトル）
+title            = "title"              # 表紙・中扉・目次のタイトル
+subtitle         = "subtitle"           # 表紙のサブタイトル
+classification   = "date"               # 表紙の機密区分欄（表紙の date 欄を機密区分に使う）
+section_no       = "section_no"         # 中扉の章番号
+lead             = "lead"               # 中扉のリード文
+body             = "body"               # 目次・サマリーの本文
+chart_title      = "chart_title"        # 図表タイトル
+unit             = "unit"               # 単位
+content          = "content"            # 図表エリア
+implication_head = "implication_head"   # 示唆の見出し
+implication_body = "implication_body"   # 示唆の本文
+left_head        = "left_head"          # 左の見出し
+left_body        = "left_body"          # 左の本文
+center_head      = "center_head"        # 中央の見出し
+center_body      = "center_body"        # 中央の本文
+right_head       = "right_head"         # 右の見出し
+right_body       = "right_body"         # 右の本文
+pattern          = "pattern"            # ゴーストの型欄
+memo             = "memo"               # ゴーストの中身メモ
+footnote         = "footnote"           # 脚注
+source           = "source"             # 出所
+
+# 本文エリアと余白は、テンプレートのガイド線と「body」レイアウトの図表エリアから自動で読む。
+# 読み違えるときだけ、ここでインチ単位で上書きする。
+[geometry]
+# margin_left = 0.500
+# margin_right = 12.833
+# body_top = 2.250
+# body_bottom = 6.300
+# footer_top = 7.000

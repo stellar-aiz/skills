@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Pre-commit: refuse to commit while contract duplicates are out of sync.
+# Install via: scripts/install-hooks.sh
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+STATUS=0
+"${REPO_ROOT}/skills/knowledge/scripts/sync-contract.sh" --check || STATUS=1
+"${REPO_ROOT}/skills/development/scripts/sync-contract.sh" --check || STATUS=1
+"${REPO_ROOT}/skills/evaluation/scripts/sync-contract.sh" --check || STATUS=1
+"${REPO_ROOT}/skills/development/scripts/test-templates.sh" || STATUS=1
+"${REPO_ROOT}/scripts/check-skill-descriptions.rb" || STATUS=1
+python3 "${REPO_ROOT}/scripts/check-marketplace.py" || STATUS=1
+exit ${STATUS}

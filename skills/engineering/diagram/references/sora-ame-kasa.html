@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空・雨・傘 — チャート・注釈・提案の見本</title>
+<style>
+:root{--paper:#faf9f5;--ink:#25312e;--muted:#6b7771;--line:#dce1da;--green:#156750;--soft:#e6efe9;--amber:#a76726;--amber-soft:#f4e9d9;--surface:#fff;--grid:#e7ebe6;--fact:#dce6e0;--neutral:#8c9790;--unknown:#f4f5f1;--detail:#485b52}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;padding:48px 28px 64px}
+main{max-width:1180px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:700}
+h1{font-size:28px;line-height:1.5;margin:12px 0 10px}
+header p{font-size:14px;color:var(--muted);margin:0 0 28px}
+.sheet{margin:0;background:var(--surface);border:1px solid var(--line);padding:28px 28px 24px}
+.scroll{overflow-x:auto}
+.diagram{min-width:880px}
+.heads{display:grid;grid-template-columns:2fr 1fr;border-bottom:1px solid var(--line);padding:0 0 16px}
+.heads div{font-size:17px;font-weight:700}
+.heads div:last-child{padding-left:24px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--green);margin-right:12px}
+.visual{width:100%;height:auto;display:block}
+svg text{font-family:inherit;fill:var(--ink)}
+.mut{fill:var(--muted);font-size:12px}
+.label{font-size:13px}
+.fact{fill:var(--fact)}
+.focus{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5}
+.callout{fill:none;stroke:var(--amber);stroke-width:2}
+.callout-green{fill:none;stroke:var(--green);stroke-width:2}
+.note-title{font-weight:700;font-size:17px}
+.note{font-size:14px}
+.arrow{display:flex;justify-content:center;padding:4px 0 12px}
+.proposal{background:var(--soft);border-top:3px solid var(--green);padding:22px 28px}
+.proposal .tag{display:block;margin-bottom:8px}
+.proposal h2{font-size:21px;line-height:1.7;margin:0;font-weight:700}
+.proposal p{font-size:14px;line-height:1.9;margin:10px 0 0;color:var(--detail)}
+.source{color:var(--muted);font-size:12px;line-height:1.9;margin:16px 0 0}
+footer{margin-top:18px;font-size:12px;color:var(--muted)}
+@media(max-width:650px){body{padding:24px 12px}
+.sheet{padding:16px}
+h1{font-size:22px}
+.proposal{padding:18px}
+.proposal h2{font-size:18px}
+}
+
+@media(prefers-color-scheme:dark){:root{--paper:#191d1f;--ink:#e8e8e2;--muted:#a3ada7;--line:#3a4144;--green:#65bea0;--soft:#1e3730;--amber:#dfad73;--amber-soft:#3a2e1c;--surface:#22282b;--grid:#39423e;--fact:#40564b;--neutral:#a3ada7;--unknown:#29312d;--detail:#bccdc3}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">空・雨・傘 / 配置と書き方の見本</div>
+<h1>私はBを第一候補にします。会議中の支障を確認してから採用します。</h1>
+<p>短い回の速さより、待ち時間の見通しを重視する立場で判断します。</p>
+</header>
+<figure class="sheet fig" id="f1-sora-ame-kasa">
+<div class="scroll">
+<div class="diagram">
+<div class="heads">
+<div>
+<span class="tag">空 / FACT</span>Aは2〜20分、Bは9〜12分だった</div>
+<div>
+<span class="tag">雨 / IMPLICATION</span>速さより待ち時間の幅に注目すべき</div>
+</div>
+<svg class="visual" viewBox="0 0 1080 510" role="img" aria-label="左の3分付近と20分の観測を囲み、右のA設定のばらつきの解釈へ接続。Bの9から12分を囲み、右の観測範囲の解釈へ接続。会議併用未測定を実用性未判断につなぐ。">
+<!-- 見本の文言・数値・推奨は架空入力に対する一例。題材の事実・判断基準で置き換える。
+左720 / 右360。注釈線は同一SVG内でチャートから解釈へ接続する。 -->
+<line x1="720" y1="18" x2="720" y2="493" stroke="var(--line)"/>
+<text x="110" y="34" class="mut">待ち時間（分） / 同一環境・各4回</text>
+<g stroke="var(--grid)">
+<path d="M110 58V390 M230 58V390 M350 58V390 M470 58V390 M590 58V390"/>
+</g>
+<g class="mut">
+<text x="106" y="54">0</text>
+<text x="226" y="54">5</text>
+<text x="342" y="54">10</text>
+<text x="462" y="54">15</text>
+<text x="582" y="54">20</text>
+</g>
+<text x="10" y="105" font-size="17" font-weight="700">設定 A</text>
+<text x="10" y="128" class="mut">4回の観測</text>
+<g class="fact">
+<rect x="110" y="80" width="48" height="21"/>
+<rect x="110" y="114" width="72" height="21"/>
+<rect x="110" y="148" width="96" height="21"/>
+</g>
+<rect class="focus" x="110" y="182" width="480" height="21"/>
+<g class="label">
+<text x="166" y="96">2</text>
+<text x="190" y="130">3</text>
+<text x="214" y="164">4</text>
+<text x="600" y="198">20</text>
+</g>
+<!-- A: 短い3回と長い1回を囲み、同一解釈へ束ねる -->
+<rect class="callout" x="102" y="72" width="134" height="104" rx="5"/>
+<rect class="callout" x="102" y="177" width="528" height="33" rx="5"/>
+<path class="callout" d="M236 86 H662 V128 H744 M630 194 H662 V128"/>
+<circle cx="744" cy="128" r="4" fill="var(--amber)"/>
+<text x="762" y="94" class="note-title">Aは最短値より、</text>
+<text x="762" y="119" class="note-title">長く待つ回の存在に注目すべきです。</text>
+<text x="762" y="153" class="note">会議後の予定を組む用途では、</text>
+<text x="762" y="177" class="note">短い3回だけを採用理由にできません。</text>
+<text x="10" y="283" font-size="17" font-weight="700">設定 B</text>
+<text x="10" y="306" class="mut">4回の観測</text>
+<g class="fact">
+<rect x="110" y="258" width="216" height="21"/>
+<rect x="110" y="292" width="240" height="21"/>
+<rect x="110" y="326" width="264" height="21"/>
+<rect x="110" y="360" width="288" height="21"/>
+</g>
+<g class="label">
+<text x="334" y="274">9</text>
+<text x="358" y="308">10</text>
+<text x="382" y="342">11</text>
+<text x="406" y="376">12</text>
+</g>
+<rect class="callout-green" x="316" y="250" width="114" height="140" rx="5"/>
+<path class="callout-green" d="M430 320 H744"/>
+<circle cx="744" cy="320" r="4" fill="var(--green)"/>
+<text x="762" y="282" class="note-title">Bは今回の観測で、</text>
+<text x="762" y="307" class="note-title">待ち時間の幅の小ささが顕著です。</text>
+<text x="762" y="341" class="note">待ちの見通しを優先するなら、</text>
+<text x="762" y="365" class="note">Bを先に試す理由になります。</text>
+<rect x="10" y="428" width="620" height="53" rx="4" fill="var(--unknown)" stroke="var(--neutral)" stroke-dasharray="5 4"/>
+<text x="28" y="450" font-size="13" font-weight="700">会議アプリ併用の支障は測定されていない</text>
+<text x="28" y="469" class="mut">通話の途切れ・操作の遅れの観測記録はなかった。</text>
+<path d="M630 455 H744" fill="none" stroke="var(--neutral)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="744" cy="455" r="4" fill="var(--neutral)"/>
+<text x="762" y="450" class="note-title">実用性の未確認は、</text>
+<text x="762" y="475" class="note-title">本番採用を止める条件とすべきです。</text>
+</svg>
+</div>
+</div>
+<div class="arrow" aria-hidden="true">
+<svg width="64" height="52" viewBox="0 0 64 52">
+<path d="M23 0 H41 V27 H59 L32 51 L5 27 H23Z" fill="var(--green)"/>
+</svg>
+</div>
+<div class="proposal">
+<span class="tag">傘 / ACTION</span>
+<h2>したがって、私はBを第一候補に絞り、会議アプリ併用の検証を先に進めます。<br>Aの採用は見送ります。</h2>
+<p>
+<b>判断の理由：</b>私は、数回の速さより、会議後の予定を立てやすいことを重視します。今回の観測では、その優先順位にBが合っています。<br>
+<b>ただし：</b>4回の観測で安定性を保証できず、9〜12分の待ちが許容されるかも未合意です。導入先で許容条件を定め、Bの待ち時間と通話・操作への支障を反復確認するまでは、本番採用しません。条件を満たさなければBも採用せず、候補を見直します。</p>
+</div>
+<p class="source">出典：配置検証用の架空データ。設定A＝2・3・4・20分、設定B＝9・10・11・12分。実製品の性能を示すものではありません。</p>
+</figure>
+<footer>空・雨・傘の参照例 · 左2/3＝事実、右1/3＝解釈、下段＝提案。狭い画面ではチャート領域を横スクロールできます。</footer>
+</main>
+</body>
+</html>

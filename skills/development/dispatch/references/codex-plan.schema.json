@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "codex lane phase A — 構造化計画",
+  "description": "codex-lane.md §3 phase A の返答。read-only 実行の成果物であり、呼び出し側の承認ゲートの入力になる。null は使わない（該当なしは空配列・空文字列・NONE で表す）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "read_declaration",
+    "investigation",
+    "changes",
+    "acceptance_criteria",
+    "design_decisions",
+    "risks",
+    "blocked"
+  ],
+  "properties": {
+    "read_declaration": {
+      "type": "array",
+      "description": "実際に Read した repo 内のパス。$CODEX_HOME/skills 配下は含めてはならない。",
+      "items": { "type": "string" }
+    },
+    "investigation": {
+      "type": "string",
+      "description": "調査で判明した、修正方針を決定づけた事実。推測と事実を混ぜない。"
+    },
+    "changes": {
+      "type": "array",
+      "description": "変更対象ファイルと、各ファイルで何をするか。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "summary"],
+        "properties": {
+          "file": { "type": "string", "description": "repo root 相対パス" },
+          "summary": { "type": "string", "description": "この差分で何をするか" }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "description": "この計画が満たす受け入れ条件。ID は Issue 側の安定 ID をそのまま使う。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tag", "how"],
+        "properties": {
+          "id": { "type": "string", "description": "AC-n" },
+          "tag": {
+            "type": "string",
+            "enum": ["UI", "BUILD", "LOGIC", "MANUAL"],
+            "description": "検証方法タグ。安全性タグは safety_flags に書く。"
+          },
+          "how": { "type": "string", "description": "どう満たし、どう検証するか" }
+        }
+      }
+    },
+    "design_decisions": {
+      "type": "array",
+      "description": "非自明な設計判断と、採らなかった代替案。承認ゲートの主役。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["decision", "rationale", "alternative"],
+        "properties": {
+          "decision": { "type": "string" },
+          "rationale": { "type": "string" },
+          "alternative": {
+            "type": "string",
+            "description": "採らなかった案。無ければ空文字列"
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "description": "この計画で踏みうる地雷・自 diff 外への波及。無ければ空配列。",
+      "items": { "type": "string" }
+    },
+    "blocked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "context", "cause", "remediation", "rollback"],
+      "description": "計画が立てられない場合のみ type を NONE 以外にする。",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["NONE", "SPEC", "ENV", "STATE", "CONSENT"]
+        },
+        "context": { "type": "string" },
+        "cause": { "type": "string" },
+        "remediation": { "type": "string" },
+        "rollback": { "type": "string" }
+      }
+    }
+  }
+}

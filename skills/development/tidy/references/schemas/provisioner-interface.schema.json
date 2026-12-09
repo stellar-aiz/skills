@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stellar-aiz.github.io/skills/development/contracts/schemas/provisioner-interface.schema.json",
+  "title": "ProvisionerInterface",
+  "description": "env_provisioner が満たすべき CLI インターフェース仕様（env-contract §2 の機械可読表現）。bootstrap skill はこの定義を参照して compliant な provisioner を生成する",
+  "type": "object",
+  "required": ["verbs"],
+  "properties": {
+    "verbs": {
+      "type": "object",
+      "description": "provisioner が実装する verb の定義。provision / teardown / list は必須。consumer はこの 3 つだけを呼ぶ。追加の verb を持つことは許す（consumer は呼ばない）",
+      "required": ["provision", "teardown", "list"],
+      "properties": {
+        "provision": {
+          "allOf": [{ "$ref": "#/$defs/verb" }],
+          "description": "必須。<id> を受け取り隔離 env を用意する（冪等）。前提条件の不足は ready:false と diagnostics で返す",
+          "properties": {
+            "args": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/arg" },
+              "minItems": 1,
+              "default": [{ "name": "id", "required": true, "description": "<id>: consumer が決める opaque な ref 文字列" }]
+            },
+            "output_schema": {
+              "type": "string",
+              "const": "provision-response.schema.json"
+            }
+          }
+        },
+        "teardown": {
+          "allOf": [{ "$ref": "#/$defs/verb" }],
+          "description": "必須。env を破棄（冪等）。持続モードでは GC スキルが、短命モードでは consumer が処理終了時に呼ぶ",
+          "properties": {
+            "args": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/arg" },
+              "minItems": 1,
+              "default": [{ "name": "id", "required": true, "description": "破棄する env の <id>" }]
+            }
+          }
+        },
+        "list": {
+          "allOf": [{ "$ref": "#/$defs/verb" }],
+          "description": "必須。provision してまだ teardown が成功していない env の <id> を並べる。引数なし・副作用なし",
+          "properties": {
+            "args": {
+              "type": "array",
+              "maxItems": 0,
+              "default": []
+            },
+            "output_schema": {
+              "type": "string",
+              "const": "list-response.schema.json"
+            }
+          }
+        }
+      },
+      "additionalProperties": { "$ref": "#/$defs/verb" }
+    }
+  },
+  "$defs": {
+    "verb": {
+      "type": "object",
+      "description": "provisioner が実装する 1 つの CLI verb",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "true: consumer が呼ぶ必須 verb"
+        },
+        "args": {
+          "type": "array",
+          "description": "verb が受け取る位置引数の定義（順序通り）",
+          "items": { "$ref": "#/$defs/arg" }
+        },
+        "output_schema": {
+          "type": "string",
+          "description": "exit 0 時の stdout JSON スキーマファイル名（同ディレクトリ相対）"
+        },
+        "exit_codes": {
+          "type": "object",
+          "description": "exit code の意味。0 = 成功 が必須",
+          "required": ["0"],
+          "properties": {
+            "0": { "type": "string" }
+          },
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "arg": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "required": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "types": {
+    "groups": [{ "name": "保存", "members": ["NoteStore", "SqliteNotes"] }],
+    "boxes": { "NoteStore": [40, 200], "SqliteNotes": [300, 200], "App": [40, 40] }
+  },
+  "data": { "boxes": { "notes": [40, 40], "tags": [420, 40] } },
+  "ext": { "boxes": { "App": [40, 40], "Export": [40, 120], "env-home": [340, 80] } }
+}

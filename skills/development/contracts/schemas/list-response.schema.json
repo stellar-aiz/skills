@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stellar-aiz.github.io/skills/development/contracts/schemas/list-response.schema.json",
+  "title": "ListResponse",
+  "description": "env_provisioner の `list` が stdout に出力する JSON（env-contract §2）。provision してまだ teardown が成功していない env の <id> を並べる",
+  "type": "object",
+  "required": [
+    "ids"
+  ],
+  "properties": {
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "残っている env の <id>。無ければ空配列"
+    }
+  },
+  "additionalProperties": true
+}

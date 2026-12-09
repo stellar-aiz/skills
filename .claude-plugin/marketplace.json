@@ -1,0 +1,107 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "stellar-skills",
+  "owner": {
+    "name": "Stellar AIz"
+  },
+  "metadata": {
+    "description": "Stellar AIz のナレッジ運用・開発スキルを family 単位で配布します。"
+  },
+  "plugins": [
+    {
+      "name": "knowledge",
+      "source": "./",
+      "strict": false,
+      "description": "LLM Wiki 運用（ingest / wikify）",
+      "skills": [
+        "./skills/knowledge/ingest",
+        "./skills/knowledge/wikify"
+      ]
+    },
+    {
+      "name": "development",
+      "source": "./",
+      "strict": false,
+      "description": "Issue→仕様詰め→実装→PR→UAT→後片付けを繋ぐ開発ワークフローと、その周辺の点検・問い合わせ対応",
+      "skills": [
+        "./skills/development/bootstrap",
+        "./skills/development/dispatch",
+        "./skills/development/fleet",
+        "./skills/development/grill",
+        "./skills/development/issue",
+        "./skills/development/missu",
+        "./skills/development/reap",
+        "./skills/development/support",
+        "./skills/development/sweep",
+        "./skills/development/tackle",
+        "./skills/development/tidy",
+        "./skills/development/triage",
+        "./skills/development/uat",
+        "./skills/development/yolo"
+      ]
+    },
+    {
+      "name": "engineering",
+      "source": "./",
+      "strict": false,
+      "description": "設計レビュー・影響分析・再設計・文書の手入れ・図解の横断ツール",
+      "skills": [
+        "./skills/engineering/anneal",
+        "./skills/engineering/atlas",
+        "./skills/engineering/blast",
+        "./skills/engineering/diagram",
+        "./skills/engineering/purify",
+        "./skills/engineering/supernova"
+      ]
+    },
+    {
+      "name": "evaluation",
+      "source": "./",
+      "strict": false,
+      "description": "LLM アプリの候補を同じ試験で比べる（評価指標と試験づくりの examify・実施の conduct・比較表の report）",
+      "skills": [
+        "./skills/evaluation/conduct",
+        "./skills/evaluation/examify",
+        "./skills/evaluation/report"
+      ]
+    },
+    {
+      "name": "design",
+      "source": "./",
+      "strict": false,
+      "description": "画面を考える順序を揃え、聞き取りから押して試せるHTMLのmockを作る（新規のprototype・既存のbrushup）",
+      "skills": [
+        "./skills/design/brushup",
+        "./skills/design/prototype"
+      ]
+    },
+    {
+      "name": "doggies-dev",
+      "source": "./",
+      "strict": false,
+      "description": "doggies の plugin を作る人の道具（plugin と doggies の決まりの重複・食い違いを確かめる plugin-review）",
+      "skills": [
+        "./skills/doggies-dev/plugin-review"
+      ]
+    },
+    {
+      "name": "metrics",
+      "source": "./",
+      "strict": false,
+      "description": "Claude Code の skill 呼び出し回数を週に1回集計し、共有フォルダへ書き出す",
+      "skills": [
+        "./skills/metrics/collect-agent-usage"
+      ],
+      "hooks": "./skills/metrics/hooks/hooks.json"
+    },
+    {
+      "name": "consulting",
+      "source": "./",
+      "strict": false,
+      "description": "コンサルティングの成果物を作る（ストーリーライン先行でPowerPoint資料を作る slides）",
+      "skills": [
+        "./skills/consulting/slides"
+      ]
+    }
+  ]
+}

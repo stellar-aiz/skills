@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stellar-aiz.github.io/skills/development/contracts/schemas/provision-response.schema.json",
+  "title": "ProvisionResponse",
+  "description": "env-contract §3: provision <id> の stdout 出力スキーマ",
+  "type": "object",
+  "required": ["ready", "id", "endpoints"],
+  "properties": {
+    "ready": {
+      "type": "boolean",
+      "description": "env が即実行可能かどうか（§3.1 の不変条件を満たすか）。false のとき diagnostics が必須"
+    },
+    "id": {
+      "type": "string",
+      "description": "渡された <id> のエコー"
+    },
+    "endpoints": {
+      "type": "object",
+      "description": "論理名 → 実 URL のマップ。consumer は body の論理画面名をこのキーに対応付ける",
+      "additionalProperties": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "accounts": {
+      "type": "object",
+      "description": "ロール → 認証情報ヒント。consumer の自動ログインに使う",
+      "additionalProperties": {
+        "$ref": "#/$defs/account"
+      }
+    },
+    "fixtures": {
+      "type": "object",
+      "description": "名前付きシナリオ → 実 URL のカタログ（§3.2）",
+      "additionalProperties": {
+        "$ref": "#/$defs/fixture"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "env 点検の結果配列。ready:false のとき必須（§3.3）",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "自由記述"
+    }
+  },
+  "if": {
+    "properties": {
+      "ready": { "const": false }
+    },
+    "required": ["ready"]
+  },
+  "then": {
+    "required": ["diagnostics"]
+  },
+  "$defs": {
+    "account": {
+      "type": "object",
+      "required": ["secret_ref"],
+      "description": "ロール単位の認証情報ヒント。secret_ref は秘密の在処のみを指し、平文パスワードを含めてはならない",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "secret_ref": {
+          "type": "string",
+          "description": "秘密の在処（例: env:VAR_NAME / secret:path / vault:path）。平文パスワード禁止"
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "provision が当該アカウントで実ログインを試行し成功したか。true のみ consumer が自動ログインに使う"
+        }
+      },
+      "additionalProperties": true
+    },
+    "fixture": {
+      "type": "object",
+      "required": ["url"],
+      "description": "名前付きシナリオ。consumer は fixtures[name].url に直接遷移し ID から URL を組み立てない",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": ["check", "status"],
+      "description": "env 点検の 1 項目。ready:false のとき何が満たされずどう直すかを機械可読に表す",
+      "properties": {
+        "check": {
+          "type": "string",
+          "description": "点検項目名（例: account:admin）"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pass", "warn", "fail"]
+        },
+        "detail": {
+          "type": "string",
+          "description": "詳細メッセージ"
+        },
+        "remediation": {
+          "type": "string",
+          "description": "fail / warn 時の対処方法"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

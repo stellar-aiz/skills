@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "notices": [
+    { "id": 1, "tab": "types", "targets": ["App", "App>SqliteNotes"], "fact": "App は debug のために SqliteNotes を直接作る",
+      "places": [{ "file": "src/web/app.py", "lines": [13] }], "unverified": "debug が本番で呼ばれるかどうか" }
+  ]
+}
