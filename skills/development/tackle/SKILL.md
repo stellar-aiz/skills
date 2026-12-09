@@ -129,10 +129,16 @@ screenshot は `[UI]` / `[MANUAL]` の項目ごとに `<idx>-<status>-<slug>.png
 
 ## 品質パス
 
-タグ別検証が通ったら、diff を見せる前に必ず品質パスを通す。`/simplify` が使えればそれを起動して
-指摘を適用する。使えなければ diff を通読し、重複の共通化、過剰な抽象化や不要な複雑さ、効率の
-悪い実装、レイヤ違反や責務の混在の 4 観点で見直して直す。品質パスで diff が変わったら、タグ別
-検証をやり直す。
+タグ別検証が通ったら、diff を見せる前に必ず品質パスを通す。見直す観点は、重複の共通化、過剰な
+抽象化や不要な複雑さ、効率の悪い実装、レイヤ違反や責務の混在の 4 つ。やり方は次のどちらかに限る。
+
+- **自分で通読する**: diff を読み、4 観点で見直して直す
+- **新しい agent に見てもらう**: 会話を引き継がない新しい subagent を起動し（今の会話を複製する
+  fork は使わない）、渡すのは diff と 4 観点だけにする。返させるのはテキストの指摘だけで、
+  指摘を適用するのは自分。fork は Issue を PR まで進めるという任務ごと引き継ぐので、レビューの
+  つもりで起動しても commit・push・PR 作成まで進めうる
+
+品質パスで diff が変わったら、タグ別検証をやり直す。
 
 省略してよいのは、変更が docs のみ（実行コードを含まない）か、生成ファイルのみ（sync などが
 機械的に複製したもの）のときだけ。省略したら理由を PR 本文の `## 方針` に書く。
@@ -145,6 +151,20 @@ JSON も併せて示すが、自己申告を鵜呑みにしない。`files_chang
 `degraded[]` の労働は自分で引き取ってからゲートに掛ける。
 
 ## PR 作成
+
+PR を作る直前には、毎回、同じ branch の open な PR が無いかを確かめる（1 Issue = 1 PR）。通常の
+作成、`--attach` が失敗したあとの作り直し、codex lane で PR を作る phase、Codex の失敗を自分が
+引き取って作る場合のどれでも同じ。
+
+```bash
+EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json url -q '.[0].url')
+```
+
+`$EXISTING_PR` があれば新しく作らない。branch を push してその PR を更新し、その URL を以降の
+報告に使う。closed / merged の PR は条件にしない。codex lane では、この確認を PR を作る phase の
+prompt に載せ（codex-lane §5）、既存の PR を使ったときは completion JSON の `pr` を
+`created: false` とし、`number` / `url` に既存の PR を、`sections` に既存 PR の本文の見出しを
+入れて返させる。
 
 本文は解決した言語の `references/pr-body.{lang}.md` に従い、冒頭に `Closes #{number}` を置く。
 要約から始め、template の各項目を順に書く（要約は Issue の転記ではなく、この PR の変更を書く）。
@@ -170,7 +190,8 @@ gh pr create --title "{type}({scope}): {説明}" --body-file /tmp/pr-{number}-bo
 ```
 
 `--attach` は 1 コマンド 50 ファイルまで。非 0 exit でも stdout に PR の URL があれば作成済みと
-みなし、stderr を示すだけにする（作り直さない）。URL が無いときだけ `--attach` を外して作り直し、
+みなし、stderr を示すだけにする（作り直さない）。URL が無いときだけ、上の確認をやり直してから
+`--attach` を外して作り直し、
 `## 受入条件` の末尾に「画像はローカルに保存: `$EVIDENCE_DIR`」と書いて、失敗理由を示す。
 
 ## 完了

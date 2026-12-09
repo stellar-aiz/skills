@@ -52,7 +52,7 @@
 4. **完了報告も構造化** — subagent には完了時に AC-n ごとの消化状況 / 触ったファイル /
    残課題 / **作成した PR が `pr-body.{ja,en}.md` template の固定セクション構成に
    従っているか** / **UAT レポートを PR コメントに投下し `uat-comment.{ja,en}.md` の
-   固定 6 セクション構成に従っているか** / **tackle の品質パス（`/simplify` 相当）を
+   固定 6 セクション構成に従っているか** / **tackle の品質パスを
    実行したか（skip した場合はその理由）** を返させる。main loop は `gh pr view` で本文を、
    `gh pr view --json comments` で UAT レポートを照合してから承認する。
    dispatch report §3 の材料になる。

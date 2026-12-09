@@ -186,13 +186,17 @@ phase A / B / C とも、**契約は起動時に全て prompt へ書く**。走�
    評価観点 / 発見`（en は対応見出し）。
    間接参照のロード保証は長い作業の後で減衰するため、作成時点の contract を
    prompt 内に持たせる。
-3. **品質パスの self-review 手順**（`/tackle` §品質パス）— Codex 側に `/simplify` は
-   存在しないので、tackle が規定する同等 self-review の 4 観点を prompt に直書きする。
+3. **品質パスの手順**（`/tackle` §品質パス）— 見直しの 4 観点を prompt に直書きする。
+   レビューを別の agent に出すなら、会話を引き継がない新しい agent に diff と 4 観点だけを
+   渡す、という制約も含める。
 4. **対話が届かないこと** — `AskUserQuestion` 相当は無い。CONSENT を要する操作は
    実行せず `blocked` に構造化して返す。
 5. **作業ディレクトリの絶対パス**と、触れてはならない範囲（repo 本体の working tree・
    他 worktree・他 branch）。
-6. phase B / C: **直前 phase の JSON を丸ごと埋める**（セッションは繋がらないので、
+6. **PR を作る phase では重複 PR の確認**（`/tackle` §PR 作成。確認のコマンドと、既存 PR を
+   使ったときの返し方をそのまま載せる）。`/dispatch` のように phase C を B に畳むときは
+   phase B の prompt に載せる。
+7. phase B / C: **直前 phase の JSON を丸ごと埋める**（セッションは繋がらないので、
    phase B には承認済み計画を、phase C には phase B の completion を渡す）。
 
 ## 6. 構造化返答

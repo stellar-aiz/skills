@@ -86,7 +86,7 @@
         "created": { "type": "boolean" },
         "number": {
           "type": "integer",
-          "description": "未作成なら 0"
+          "description": "作成しなかった場合は既存の open な PR の番号。既存の PR も無ければ 0"
         },
         "url": { "type": "string" },
         "branch_pushed": {
