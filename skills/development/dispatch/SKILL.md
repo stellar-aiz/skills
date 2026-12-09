@@ -53,7 +53,7 @@ subagent に振る。人間の判断は仕様層（`/issue`・`/grill`）に集�
 | tackle | 修正計画 / diff 承認 | 人提示の代わりに **main loop の自律レビュー**（delegation-policy §3）で代行。最小スコープ原則は維持 |
 | uat | （autonomous mode で既に自動） | env_provisioner+worktree で headless・自動ログイン・自動投下 |
 
-**自動通過の対象は「人承認ゲート」のみ**。`tackle` の品質パス（`/simplify` 相当、
+**自動通過の対象は「人承認ゲート」のみ**。`tackle` の品質パス（4 観点での見直し。
 タグ別検証後・diff 提示前の必須ステップ）は人承認ゲートではないため、自動通過・省略の
 対象にしない。委譲先 subagent にも品質パスを必ず実行させる（Step 2 / delegation-policy §3
 の完了報告でも消化を確認する）。
